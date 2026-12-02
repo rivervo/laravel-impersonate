@@ -1,0 +1,31 @@
+[package]
+name = "laravel-impersonate"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT"
+description = "Impersonate users in your Laravel Rust application: a port of 404labfr/laravel-impersonate."
+repository = "https://github.com/rivervo/laravel-impersonate"
+readme = "README.md"
+keywords = ["laravel", "impersonate", "impersonation", "auth", "admin"]
+categories = ["web-programming", "authentication"]
+include = ["src/**", "Cargo.toml", "README.md", "LICENSE.md", "CHANGELOG.md", "rustfmt.toml"]
+
+[features]
+## Enables Laravel's SQLite driver. Applications usually enable their driver on `laravel-rust`
+## themselves, so these features only matter when nothing else selects a driver.
+sqlite = ["laravel-rust/database-sqlite"]
+## Enables Laravel's PostgreSQL driver.
+postgres = ["laravel-rust/database-postgres"]
+## Enables Laravel's MySQL and MariaDB driver.
+mysql = ["laravel-rust/database-mysql"]
+
+[dependencies]
+laravel-rust = { version = "0.1.4", default-features = false, features = ["database"] }
+serde = "1"
+
+[dev-dependencies]
+laravel-rust = { version = "0.1.4", default-features = false, features = ["database", "database-sqlite"] }
+
+[package.metadata.docs.rs]
+features = ["sqlite"]
