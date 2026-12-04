@@ -43,6 +43,8 @@ async fn log_in(auth: Auth<User>, Params(id): Params<i64>) -> laravel::Result<&'
     Ok("logged in")
 }
 
+laravel::db::migrations!(fn migrations = "tests/database/migrations");
+
 fn create_app() -> Application {
     Application::configure()
         .for_testing(env!("CARGO_MANIFEST_DIR"))
@@ -63,7 +65,7 @@ fn create_app() -> Application {
                 laravel_impersonate::routes::<User>(route);
             });
         })
-        .with_migrations(laravel::db::migrations!("tests/database/migrations"))
+        .with_migrations(migrations())
         .refresh_database()
         .create()
 }

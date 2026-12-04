@@ -14,7 +14,7 @@
 - [Settings](#settings)
 - [Testing](#testing)
 - [Differences from PHP](#differences-from-php)
-- [Not yet ported (planned for 0.2)](#not-yet-ported-planned-for-02)
+- [Not yet ported (planned for a later release)](#not-yet-ported-planned-for-a-later-release)
 - [License](#license)
 
 ## Installation
@@ -122,7 +122,7 @@ cargo test --all-features
 - Redirect settings are URLs; PHP also accepts route names.
 - The Blade directives `@impersonating`, `@canImpersonate` and `@canBeImpersonated` aren't ported; check the session key and the trait methods in your handler instead.
 
-## Not yet ported (planned for 0.2)
+## Not yet ported (planned for a later release)
 
 - Blade-like helpers for templates.
 - Several guards (`guardName`), when Laravel Rust supports more than one session guard.
