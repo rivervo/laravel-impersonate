@@ -1,0 +1,10 @@
+{
+  "ports": "lab404/laravel-impersonate",
+  "parity": "partial",
+  "missing": [
+    "Blade directives (@impersonating, @canImpersonate, @canBeImpersonated)",
+    "Multiple guards (session_guard, default_impersonator_guard, {guardName} route parameter)",
+    "Moving the impersonator's remember-me cookie into the session and back",
+    "Route names in redirect settings (only URLs)"
+  ]
+}
