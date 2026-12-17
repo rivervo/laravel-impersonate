@@ -99,17 +99,21 @@ impl ImpersonateManager {
     }
 
     /// Logs `to` in in place of `from`, remembering `from` in the session: `take`. Returns
-    /// whether it worked, and dispatches [`TakeImpersonation`] when it did.
+    /// whether it worked, and dispatches [`TakeImpersonation`] when it did. The session holds
+    /// `from` before the login, so listeners of the session guard's `LoggedIn` event can tell an
+    /// impersonation from a sign-in.
     ///
     /// # Errors
     ///
     /// Fails when dispatching the event fails.
     pub async fn take<U: Impersonate>(auth: &Auth<U>, session: &Session, from: &U, to: &U) -> laravel::Result<bool> {
         let key = config::current().session_key;
+        // Before the login, as PHP does, so the session guard's login listeners see the impersonation.
+        session.put(&key, from.auth_id());
         if auth.login(to).await.is_err() {
+            session.forget(&key);
             return Ok(false);
         }
-        session.put(&key, from.auth_id());
         laravel::event::dispatch(TakeImpersonation {
             impersonator: from.clone(),
             impersonated: to.clone(),

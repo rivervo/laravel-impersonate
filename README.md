@@ -117,7 +117,8 @@ cargo test --all-features
 ## Differences from PHP
 
 - Laravel Rust has one session guard, so the guard settings (`session_guard`, `session_guard_using`, `default_impersonator_guard`) and the `{guardName}` route parameter aren't needed.
-- Taking and leaving log in through the session guard, which gives the session a new ID; PHP's `quietLogin` keeps it. No login or logout events are fired either way.
+- Taking and leaving log in through the session guard, which gives the session a new ID; PHP's `quietLogin` keeps it. Laravel Rust has no quiet login, so since laravel-rust 0.4 taking and leaving also fire the session guard's `laravel::auth::events::LoggedIn` and `UserAuthenticated` events, which PHP's `quietLogin` doesn't. A listener that should ignore impersonation (a "new sign-in" email, a login audit log) can check the session for the `session_key` (`impersonated_by`) or listen for `TakeImpersonation` and `LeaveImpersonation`. No logout events are fired.
+- Remember me: taking and leaving don't remember anyone. Since laravel-rust 0.4 the session guard forgets a remember cookie it can't read, such as one issued before the upgrade, when it reads the impersonator's request.
 - The impersonator's remember cookie isn't moved into the session and back: logging the other user in leaves it untouched.
 - Redirect settings are URLs; PHP also accepts route names.
 - The Blade directives `@impersonating`, `@canImpersonate` and `@canBeImpersonated` aren't ported; check the session key and the trait methods in your handler instead.

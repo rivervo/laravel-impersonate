@@ -2,9 +2,13 @@
 
 All notable changes to this package are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 0.4.0 — 2026-12-17
 
-- Supports laravel-rust 0.4: the requirement is now `>=0.3, <1`. Applications on laravel-rust 0.3 keep working.
+### Changed
+
+- Requires laravel-rust 0.4 (`laravel-rust = "0.4"`). The crate needed no code changes. Applications on laravel-rust 0.3 keep using 0.3.x. Thanks @MElkmeshi, #1.
+- Login events: in laravel-rust 0.4 every session login fires `laravel::auth::events::LoggedIn` and `UserAuthenticated`, and Laravel Rust has no quiet login, so taking and leaving an impersonation now fire them too (PHP's `quietLogin` doesn't). Applications whose listeners send "new sign-in" notifications or write login audit entries should skip impersonated sessions, for example by checking the session for `impersonated_by` (the `session_key`). To make that possible, `take` now stores the impersonator in the session before logging the other user in, as PHP does, and removes it again if the login fails.
+- Remember me: in laravel-rust 0.4 the remember cookie carries its expiry, and cookies issued before the upgrade stop working (the user signs in again once the session expires). The impersonator's remember cookie is still left as it is while impersonating; taking and leaving never issue one.
 
 ## 0.3.0 — 2026-12-09
 

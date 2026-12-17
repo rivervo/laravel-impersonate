@@ -117,6 +117,8 @@ async fn an_admin_can_take_and_leave_an_impersonation(app: Application) {
 
     events.assert_dispatched_times::<TakeImpersonation<User>>(1);
     events.assert_dispatched_times::<LeaveImpersonation<User>>(1);
+    // The session guard fires `LoggedIn` on every login: the test's own login, taking and leaving.
+    events.assert_dispatched_times::<laravel::auth::events::LoggedIn<User>>(3);
 }
 
 #[laravel::test(app = create_app)]
